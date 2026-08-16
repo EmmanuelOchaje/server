@@ -6,19 +6,16 @@ use axum::{
 
 use crate::{Book, BookStore};
 
-// Home route
 pub async fn home() -> &'static str {
     "Book Library API"
 }
 
-// GET /books
 pub async fn get_books(State(books): State<BookStore>) -> Json<Vec<Book>> {
     let books = books.lock().unwrap();
 
     Json(books.clone())
 }
 
-// GET /books/:id
 pub async fn get_book(
     Path(id): Path<u32>,
     State(books): State<BookStore>,
@@ -33,7 +30,6 @@ pub async fn get_book(
     }
 }
 
-// POST /books
 pub async fn add_book(
     State(books): State<BookStore>,
     Json(mut book): Json<Book>,
@@ -48,7 +44,6 @@ pub async fn add_book(
     (StatusCode::CREATED, Json(book))
 }
 
-// PUT /books/:id
 pub async fn update_book(
     Path(id): Path<u32>,
     State(books): State<BookStore>,
@@ -70,7 +65,6 @@ pub async fn update_book(
     }
 }
 
-// DELETE /books/:id
 pub async fn delete_book(
     Path(id): Path<u32>,
     State(books): State<BookStore>,
